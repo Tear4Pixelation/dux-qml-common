@@ -33,6 +33,8 @@ StyledButton {
 
     readonly property bool iconOnly: width < FileBrowserMetrics.sidebarIconOnlyBelow
     readonly property bool showAction: actionIcon !== "" && !iconOnly && (hovered || actionArea.containsMouse)
+    // A ring fills its slot, so it steps in halfway to a glyph's edge
+    readonly property real ringInset: ringValue >= 0 && !iconOnly ? (FileBrowserMetrics.sidebarIconSize - FileBrowserMetrics.sidebarGlyphSize) / 4 : 0
     readonly property var look: row.path !== "" && Host.appearance ? Host.appearance.lookup(row.path) : null
     readonly property color contentColor: {
         if (!enabled)
@@ -129,7 +131,7 @@ StyledButton {
 
     RowLayout {
         anchors.fill: parent
-        anchors.leftMargin: FileBrowserMetrics.sidebarRowInset
+        anchors.leftMargin: FileBrowserMetrics.sidebarRowInset + row.ringInset
         anchors.rightMargin: row.iconOnly ? FileBrowserMetrics.sidebarRowInset : Style.spacingM
         spacing: Style.spacingM
 
